@@ -1,0 +1,152 @@
+@font-face {
+  font-family: Kumbh;
+  src: url(./fonts/kumbh.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Zen;
+  src: url(./fonts/zen.woff2) format("woff2");
+  font-display: swap;
+}
+:root {
+  --ink: #111;
+  --dark: #020202;
+  --paper: #fff;
+  --red: #da1029;
+  --red-deep: #b41023;
+}
+body {
+  font-family: Kumbh, Zen, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  font-size: 1rem;
+}
+body .site-header,
+body .site-header.scrolled,
+body .site-header.is-scrolled,
+body .site-footer {
+  background: #020202;
+  color: white;
+  border-color: #353535;
+}
+.site-header .header-inner {
+  max-width: none;
+}
+.site-header
+  .header-inner
+  :is(
+    .brand,
+    .brand-name,
+    .brand-name span,
+    .desktop-nav a,
+    .menu-toggle,
+    .header-contact
+  ),
+.site-footer :is(.brand, .brand-name, .brand-name span, .footer-pages a) {
+  color: white;
+}
+.site-header .header-inner .header-contact {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #999;
+  border-radius: 0;
+}
+.site-header .menu-toggle span {
+  background: #fff;
+}
+.notes-main
+  :is(.notes-hero, .service-detail-hero, .detail-contact, .column-hero) {
+  background-color: #020202;
+  background-image: linear-gradient(
+    90deg,
+    transparent calc(100% - 1px),
+    #ffffff26 100%
+  );
+  background-size: 21.45vw 100%;
+  background-position: center;
+  color: white;
+}
+.notes-main
+  :is(.notes-hero, .service-detail-hero, .detail-contact, .column-hero)
+  :is(h1, h2, h1 em, .notes-crumb a, .eyebrow, .detail-kicker) {
+  color: white;
+  font-weight: 400;
+  letter-spacing: 0.035em;
+}
+.notes-main
+  :is(.notes-hero, .service-detail-hero, .detail-contact, .column-hero)
+  p:not(.eyebrow) {
+  color: #ddd;
+}
+.notes-main .notes-body {
+  line-height: 2.1;
+}
+.site-footer .footer-pages {
+  border-color: #333;
+}
+.site-footer .footer-bottom,
+.site-footer .back-top {
+  color: #eee;
+}
+body {
+  --mint: #f5f5f5;
+  --violet: #565656;
+  --dark: #020202;
+}
+.notes-main .service-detail-lead figure {
+  transform: none;
+}
+.notes-main .service-detail-lead figure img {
+  border: 1px solid #595959;
+  filter: grayscale(1);
+}
+.notes-main .service-detail-lead figcaption {
+  font-size: 0.8rem;
+}
+.notes-main .service-detail-lead > div > p:last-of-type {
+  font-size: 1rem;
+}
+.notes-main .detail-primary,
+.notes-main .detail-contact .detail-primary {
+  background: #f5f5f5;
+  color: #101010;
+  font-weight: 500;
+  font-size: 1rem;
+}
+.notes-main .detail-primary:hover,
+.notes-main .detail-contact .detail-primary:hover {
+  background: #d4d4d4;
+}
+.notes-main .column-filters button {
+  font-size: 0.9rem;
+}
+.notes-main .column-list,
+.notes-main .column-card {
+  background: #060606;
+}
+.notes-main .column-card:hover {
+  border-color: #fff;
+}
+.notes-main .card-graphic {
+  background-color: #e8e8e8;
+  color: #111;
+  filter: grayscale(1);
+  font-family: Kumbh, Zen, sans-serif;
+}
+.notes-main .card-meta,
+.notes-main .graphic-tag,
+.notes-main .notes-crumb {
+  font-size: 0.85rem;
+}
+.notes-main .column-card p {
+  font-size: 1rem;
+}
+.notes-main .detail-contact .detail-email {
+  color: #fff;
+}
+.notes-main .column-list-heading > p {
+  font-size: 0.85rem;
+}
+.site-header .mobile-menu {
+  color: white;
+  background-color: #020202;
+}

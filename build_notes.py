@@ -19,7 +19,12 @@ def schema(graph):
     return '<script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False)+'</script>'
 
 home_path = ROOT/'index.html'
-home = home_path.read_text()
+def load_template(name):
+    text = (ROOT/'src'/f'{name}.html').read_text()
+    return text.replace('  <meta name="robots" content="noindex" data-template-only>\n', '')
+
+home = load_template('home')
+interior = load_template('interior')
 articles = json.loads((ROOT/'src/notes/articles.json').read_text())
 
 def card(a, level=2):
@@ -36,17 +41,17 @@ def card(a, level=2):
         visual='<span class="card-graphic graphic-flow" aria-hidden="true"><span>取得</span><i>→</i><span>判断</span><i>→</i><span>通知</span></span>'
     return f'<a class="column-card" data-category="{escape(a["category"],quote=True)}" href="{a["path"]}">{visual}<div class="column-card-body"><span class="card-meta"><span>{escape(a["category"])}</span><time datetime="{a["date"]}">{a["date"].replace("-", ".")}</time></span><h{level}>{escape(a["title"])}</h{level}><p>{escape(a["description"])}</p><span class="card-read">記事を読む <span aria-hidden="true">↗</span></span></div></a>'
 
-home_columns='<section class="section home-columns" id="notes" aria-labelledby="notes-title"><div class="shell"><div class="column-section-head"><div><p class="eyebrow">COLUMN / ヒロメルのコラム</p><h2 id="notes-title">使って、気づいて、<br>仕事を変える。</h2></div><a class="text-link" href="/column/">コラムをすべて見る <span aria-hidden="true">↗</span></a></div><div class="column-grid">'+''.join(card(a,3) for a in articles[:2])+'</div></div></section>'
-home=re.sub(r'<!-- columns-home:start -->.*?<!-- columns-home:end -->','<!-- columns-home:start -->'+home_columns+'<!-- columns-home:end -->',home,flags=re.S)
+home_columns = ''.join(
+    f'<a href="{escape(a["path"])}"><time datetime="{a["date"]}">{a["date"].replace("-", ".")}</time>'
+    f'<span>{escape(a["title"])}</span><i class="plus" aria-hidden="true"></i></a>'
+    for a in articles[:3])
+home = home.replace('{{latest}}', home_columns)
 home_schema = schema([ORG, {'@type':'WebSite','@id':SITE+'/#website','url':SITE+'/',
                             'name':'株式会社ヒロメル','publisher':{'@id':ORG['@id']},'inLanguage':'ja'}])
-home = re.sub(r'\n?<!-- seo-schema -->.*?<!-- /seo-schema -->', '', home, flags=re.S)
-home = home.replace('</head>','<!-- seo-schema -->'+home_schema+'<!-- /seo-schema -->\n</head>')
-home_path.write_text(home)
-head = home.split('<head>',1)[1].split('</head>',1)[0]
-head = re.sub(r'<!-- seo-schema -->.*?<!-- /seo-schema -->','',head,flags=re.S)
-header = home.split('<body>',1)[1].split('<main id="main">',1)[0]
-footer = '<footer'+home.split('<footer',1)[1].split('</footer>',1)[0]+'</footer>'
+home_path.write_text(home.replace('{{schema}}', home_schema))
+head = interior.split('<head>',1)[1].split('</head>',1)[0]
+header = interior.split('<body>',1)[1].split('<main id="main">',1)[0]
+footer = '<footer'+interior.split('<footer',1)[1].split('</footer>',1)[0]+'</footer>'
 
 def rooted(s):
     s = re.sub(r'(href|src)="assets/',r'\1="/assets/',s)
@@ -58,7 +63,7 @@ def page(path,title,description,content,graph):
         page_head = re.sub(r'(<meta (?:name|property)="'+re.escape(key)+r'" content=")[^"]*(")',lambda m:m[1]+escape(value,quote=True)+m[2],page_head)
     page_head = re.sub(r'(<link rel="canonical" href=")[^"]*(")',lambda m:m[1]+SITE+path+m[2],page_head)
     page_head = page_head.replace('content="website"','content="article"') if any(g.get('@type')=='BlogPosting' for g in graph) else page_head
-    page_head = rooted(page_head)+'<link rel="stylesheet" href="/assets/notes-20261103.css">'+schema([ORG]+graph)
+    page_head = rooted(page_head)+schema([ORG]+graph)
     rendered = '<!doctype html>\n<html lang="ja"><head>'+page_head+'</head><body>'+rooted(header)+'<main id="main" class="notes-main">'+content+'</main>'+rooted(footer)+'</body></html>\n'
     dst = ROOT/path.strip('/')/'index.html'
     dst.parent.mkdir(parents=True,exist_ok=True)
@@ -68,7 +73,7 @@ def page(path,title,description,content,graph):
     for payload in re.findall(r'<script type="application/ld\+json">(.*?)</script>',rendered,re.S): json.loads(payload)
     return rendered
 
-urls=[('/',DATE),('/column/',max(a['date'] for a in articles))]
+urls=[('/','2026-12-30'),('/column/',max(a['date'] for a in articles))]
 for a in articles:
     path=a['path']
     body=(ROOT/'src/notes'/f"{a['slug']}.html").read_text()
